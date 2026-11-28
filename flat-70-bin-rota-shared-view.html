@@ -113,6 +113,7 @@
   .hist-dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
   .chip{font-size:12.5px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;line-height:1.5}
   .hist-none{font-size:12.5px;color:var(--dim);margin:7px 0 0}
+  .hist-note{font-size:12.5px;color:var(--dim);margin:12px 0 0;line-height:1.55}
 
   .records{list-style:none;margin:14px 0 0;padding:0 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
   .records li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--border)}
@@ -261,15 +262,15 @@
             <div class="history" id="hist-kurumi" hidden></div>
           </li>
           <li>
-            <div class="count-top"><button type="button" class="count-name-btn" data-person="gary" aria-expanded="false" aria-controls="hist-gary">Gary<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">2</span></div>
-            <div class="bar" role="img" aria-label="Gary: 2 take-outs in total"><div class="bar-fill" style="width:3.8%"></div></div>
-            <p class="count-break">Recycling 2 · Food 0 · General 0</p>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="gary" aria-expanded="false" aria-controls="hist-gary">Gary<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">4</span></div>
+            <div class="bar" role="img" aria-label="Gary: 4 take-outs in total"><div class="bar-fill" style="width:7.7%"></div></div>
+            <p class="count-break">Recycling 3 · Food 0 · General 1</p>
             <div class="history" id="hist-gary" hidden></div>
           </li>
         </ul>
         <div class="baseline">
-          <p style="margin:0"><strong>Chat survey:</strong> 26 Nov 2025 – 28 Nov 2026 · 120 announced records (rec. 37 · food 61 · general 22).</p>
-          <p style="margin:6px 0 0">These are only the chat announcements — not everyone announces every time, so the numbers may fall short of what each person actually did.</p>
+          <p style="margin:0"><strong>Chat survey:</strong> 26 Nov 2025 – 28 Nov 2026 · 122 records (rec. 38 · food 61 · general 23).</p>
+          <p style="margin:6px 0 0">These are the chat announcements — not everyone announces every time, so the numbers may fall short of what each person actually did. Gary's two take-outs on 05/11/2026 (recycling and general waste) weren't announced in the chat; they were confirmed by Diego and are included above.</p>
         </div>
       </div>
     </section>
@@ -329,9 +330,9 @@
       ["general", "General waste", ["09/04/2026"]]
     ],
     gary: [
-      ["recycling", "Recycling", ["23/02/2026","15/03/2026"]],
+      ["recycling", "Recycling", ["23/02/2026","15/03/2026","05/11/2026"]],
       ["food", "Food / organic", []],
-      ["general", "General waste", []]
+      ["general", "General waste", ["05/11/2026"]]
     ]
   };
 
@@ -376,6 +377,12 @@
       }
       panel.appendChild(wrap);
     });
+    if (person === "gary") {
+      var note = document.createElement("p");
+      note.className = "hist-note";
+      note.textContent = "The two take-outs on 05/11/2026 (recycling and general waste) were confirmed by Diego — they weren't announced in the group chat.";
+      panel.appendChild(note);
+    }
   }
 
   document.querySelectorAll(".count-name-btn").forEach(function (btn) {
