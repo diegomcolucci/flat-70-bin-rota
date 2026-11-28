@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Flat 70 Bin Rota — Shared View</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5ee; --surface:#fffdf6; --surface-alt:#eef2e2; --text:#22301f; --dim:#68755e; --border:#dde3cd;
+    --accent:#1e5631; --accent-ink:#ffffff;
+    --bin-recycling:#2e7d46; --bin-food:#a05c1e; --bin-general:#4a4458;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141810; --surface:#1f271c; --surface-alt:#28331f; --text:#eef2e4; --dim:#a3b198; --border:#37452e;
+      --accent:#7fc98f; --accent-ink:#12240f;
+      --bin-recycling:#5cb877; --bin-food:#d99a4e; --bin-general:#a79fc0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .font-display{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+  a{color:var(--accent)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+
+  /* App vs widget visibility */
+  .widget-view{display:none}
+  html[data-hatch-view="widget"] .app-view{display:none}
+  html[data-hatch-view="widget"] .widget-view{display:flex}
+  html[data-hatch-view="widget"] body{background:transparent}
+
+  .wrap{max-width:896px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:28px;line-height:1.15;margin:0;letter-spacing:-0.01em}
+  .subtitle{margin:8px 0 0;color:var(--dim);font-size:14.5px;line-height:1.55;max-width:62ch}
+  .shared-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 10px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em}
+  .shared-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+
+  .grid-next{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+  @media(min-width:640px){.grid-next{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .card-recycling{border-top:4px solid var(--bin-recycling)}
+  .card-food{border-top:4px solid var(--bin-food)}
+  .card-general{border-top:4px solid var(--bin-general)}
+  .card-head{display:flex;align-items:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;display:inline-block}
+  .dot-recycling{background:var(--bin-recycling)} .dot-food{background:var(--bin-food)} .dot-general{background:var(--bin-general)}
+  .card-head h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+  .next-name{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-size:32px;font-weight:800;line-height:1.1;margin:10px 0 2px}
+  .then{color:var(--dim);font-size:14px;margin:0}
+  .last{margin:14px 0 0;font-size:14px}
+  .seq{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--dim)}
+
+  h2{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-size:21px;margin:0}
+  section{margin-top:32px}
+  .section-desc{color:var(--dim);font-size:14px;line-height:1.6;margin:6px 0 0;max-width:68ch}
+  .grid-queue{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:900px){.grid-queue{grid-template-columns:repeat(3,1fr)}}
+  .queue-list{list-style:none;margin:10px 0 0;padding:0}
+  .queue-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--border)}
+  .queue-list li:first-child{border-top:0}
+  .qnum{width:20px;font-weight:800;color:var(--dim);font-size:14px}
+  .qname{flex:1;font-size:16px}
+  .qname.is-next{font-weight:800}
+  .next-pill{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);padding:3px 7px;border-radius:999px}
+
+  .counts-card{margin-top:14px}
+  .counts-list{list-style:none;margin:0;padding:0}
+  .counts-list li{padding:12px 0;border-top:1px solid var(--border)}
+  .counts-list li:first-child{border-top:0;padding-top:2px}
+  .counts-list li:last-child{padding-bottom:2px}
+  .count-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .count-name{font-weight:700;font-size:16px}
+  .count-total{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:26px;font-weight:800;line-height:1}
+  .bar{height:10px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar-fill{height:100%;background:var(--accent);border-radius:999px}
+  .count-break{font-size:12px;color:var(--dim);margin:6px 0 0}
+  .baseline{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;font-size:13.5px;line-height:1.6;color:var(--dim)}
+  .baseline strong{color:var(--text)}
+
+  .count-name-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:16px;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
+  .count-name-btn:hover{color:var(--accent)}
+  .count-name-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .chev{flex-shrink:0;color:var(--dim);transition:transform .2s ease}
+  .count-name-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){.chev{transition:none}}
+  .history{margin-top:12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+  .hist-group{margin-top:12px}
+  .hist-group:first-child{margin-top:0}
+  .hist-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.01em}
+  .hist-head .n{color:var(--dim);font-weight:600}
+  .hist-dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chip{font-size:12.5px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;line-height:1.5}
+  .hist-none{font-size:12.5px;color:var(--dim);margin:7px 0 0}
+
+  .records{list-style:none;margin:14px 0 0;padding:0 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+  .records li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--border)}
+  .records li:first-child{border-top:0}
+  .records .dot{margin-top:6px}
+  .rec-main{font-size:15.5px;margin:0}
+  .rec-meta{font-size:12.5px;color:var(--dim);margin:3px 0 0;line-height:1.5}
+
+  .how{margin-top:32px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .how h2{font-size:19px}
+  .how p{font-size:14.5px;line-height:1.65;color:var(--dim);margin:8px 0 0}
+  .how strong{color:var(--text)}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--dim);line-height:1.6;text-align:center}
+
+  /* Widget */
+  html[data-hatch-view="widget"]{height:100%;overflow:hidden}
+  html[data-hatch-view="widget"] body{height:100%;overflow:hidden;margin:0}
+  .widget-view{flex-direction:column;justify-content:center;gap:5px;padding:10px 12px;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:hidden;color:var(--text)}
+  .widget-title{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:800;font-size:13px;margin:0;line-height:1.2}
+  .wrow{display:flex;align-items:center;gap:7px;line-height:1.15;min-height:0}
+  .wdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .wlabel{font-size:11px;color:var(--dim);min-width:46px}
+  .wname{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:800;font-size:18px;line-height:1.1}
+  .wlast{font-size:11px;color:var(--dim);white-space:nowrap}
+  html[data-hatch-size="small"] .wlast, html[data-hatch-size="watch"] .wlast, html[data-hatch-size="watch_round"] .wlast{display:none}
+  html[data-hatch-size="small"] .wname{font-size:16px}
+  html[data-hatch-size="small"] .widget-view{gap:4px;padding:8px 10px}
+  html[data-hatch-size="watch"] .wname, html[data-hatch-size="watch_round"] .wname{font-size:15px}
+  html[data-hatch-size="watch"] .widget-view, html[data-hatch-size="watch_round"] .widget-view{background:#000;color:#fff}
+  html[data-hatch-size="large"] .wname{font-size:22px}
+  html[data-hatch-size="large"] .widget-view{gap:8px}
+</style>
+</head>
+<body>
+
+<!-- WIDGET VIEW -->
+<section class="widget-view" aria-label="Bins next up widget">
+  <p class="widget-title">Bins — next up</p>
+  <div class="wrow"><span class="wdot dot-recycling"></span><span class="wlabel">Rec.:</span><span class="wname">Kurumi</span><span class="wlast">(last: Amie 23/11)</span></div>
+  <div class="wrow"><span class="wdot dot-food"></span><span class="wlabel">Food:</span><span class="wname">Kurumi</span><span class="wlast">(last: Amie 28/11)</span></div>
+  <div class="wrow"><span class="wdot dot-general"></span><span class="wlabel">General:</span><span class="wname">Kurumi</span><span class="wlast">(last: Kátia 21/11)</span></div>
+</section>
+
+<!-- APP / SHARED VIEW -->
+<div class="app-view">
+  <main class="wrap">
+    <header>
+      <h1 class="font-display">Who's next?</h1>
+      <p class="subtitle">Shared bin rota board for Flat 70 — one bin type, one queue. Announcements still happen in the group chat; this board keeps the order and the counts so nobody has to dig through the history.</p>
+      <span class="shared-badge"><i></i> Shared view · Flat 70</span>
+    </header>
+
+    <!-- NEXT UP -->
+    <div class="grid-next" aria-label="Next up by bin type">
+      <article class="card card-recycling">
+        <div class="card-head"><span class="dot dot-recycling"></span><h3>Recycling</h3></div>
+        <p class="next-name">Kurumi</p>
+        <p class="then">then: Gary, Diego</p>
+        <p class="last">Last: <strong>Amie</strong> · 23 Nov 2026</p>
+        <p class="seq">Sequence: Kátia 11/11 → Diego 16/11 → Amie 23/11</p>
+      </article>
+
+      <article class="card card-food">
+        <div class="card-head"><span class="dot dot-food"></span><h3>Food / organic</h3></div>
+        <p class="next-name">Kurumi</p>
+        <p class="then">then: Gary, Diego</p>
+        <p class="last">Last: <strong>Amie</strong> · 28 Nov 2026</p>
+        <p class="seq">Sequence: Kátia 21/11 → Amie 26/11 → Amie 28/11</p>
+      </article>
+
+      <article class="card card-general">
+        <div class="card-head"><span class="dot dot-general"></span><h3>General waste</h3></div>
+        <p class="next-name">Kurumi</p>
+        <p class="then">then: Gary, Diego</p>
+        <p class="last">Last: <strong>Kátia</strong> · 21 Nov 2026</p>
+        <p class="seq">Sequence: Kátia 21/11</p>
+      </article>
+    </div>
+
+    <!-- SUGGESTED ORDER -->
+    <section aria-label="Suggested order">
+      <h2>Suggested order</h2>
+      <p class="section-desc">Kurumi goes first for all three types, and Gary always comes after her. When a take-out is logged, that person moves to the back of that queue. Gary is back in the rota for all three types — he uses the bins, so he's part of the rotation.</p>
+      <div class="grid-queue">
+        <div class="card">
+          <div class="card-head"><span class="dot dot-recycling"></span><h3>Recycling</h3></div>
+          <ol class="queue-list">
+            <li><span class="qnum">1.</span><span class="qname is-next">Kurumi</span><span class="next-pill">Next</span></li>
+            <li><span class="qnum">2.</span><span class="qname">Gary</span></li>
+            <li><span class="qnum">3.</span><span class="qname">Diego</span></li>
+            <li><span class="qnum">4.</span><span class="qname">Kátia</span></li>
+            <li><span class="qnum">5.</span><span class="qname">Amie</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="dot dot-food"></span><h3>Food / organic</h3></div>
+          <ol class="queue-list">
+            <li><span class="qnum">1.</span><span class="qname is-next">Kurumi</span><span class="next-pill">Next</span></li>
+            <li><span class="qnum">2.</span><span class="qname">Gary</span></li>
+            <li><span class="qnum">3.</span><span class="qname">Diego</span></li>
+            <li><span class="qnum">4.</span><span class="qname">Kátia</span></li>
+            <li><span class="qnum">5.</span><span class="qname">Amie</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="dot dot-general"></span><h3>General waste</h3></div>
+          <ol class="queue-list">
+            <li><span class="qnum">1.</span><span class="qname is-next">Kurumi</span><span class="next-pill">Next</span></li>
+            <li><span class="qnum">2.</span><span class="qname">Gary</span></li>
+            <li><span class="qnum">3.</span><span class="qname">Diego</span></li>
+            <li><span class="qnum">4.</span><span class="qname">Kátia</span></li>
+            <li><span class="qnum">5.</span><span class="qname">Amie</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTS -->
+    <section aria-label="Counts">
+      <h2>Counts</h2>
+      <p class="section-desc">Tap a name to see the days they took the bins out, grouped by bin type, most recent first.</p>
+      <div class="card counts-card">
+        <ul class="counts-list">
+          <li>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="katia" aria-expanded="false" aria-controls="hist-katia">Kátia<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">52</span></div>
+            <div class="bar" role="img" aria-label="Kátia: 52 take-outs in total"><div class="bar-fill" style="width:100%"></div></div>
+            <p class="count-break">Recycling 10 · Food 31 · General 11</p>
+            <div class="history" id="hist-katia" hidden></div>
+          </li>
+          <li>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="amie" aria-expanded="false" aria-controls="hist-amie">Amie<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">46</span></div>
+            <div class="bar" role="img" aria-label="Amie: 46 take-outs in total"><div class="bar-fill" style="width:88.5%"></div></div>
+            <p class="count-break">Recycling 13 · Food 24 · General 9</p>
+            <div class="history" id="hist-amie" hidden></div>
+          </li>
+          <li>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="diego" aria-expanded="false" aria-controls="hist-diego">Diego<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">11</span></div>
+            <div class="bar" role="img" aria-label="Diego: 11 take-outs in total"><div class="bar-fill" style="width:21.2%"></div></div>
+            <p class="count-break">Recycling 7 · Food 3 · General 1</p>
+            <div class="history" id="hist-diego" hidden></div>
+          </li>
+          <li>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="kurumi" aria-expanded="false" aria-controls="hist-kurumi">Kurumi<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">9</span></div>
+            <div class="bar" role="img" aria-label="Kurumi: 9 take-outs in total"><div class="bar-fill" style="width:17.3%"></div></div>
+            <p class="count-break">Recycling 5 · Food 3 · General 1</p>
+            <div class="history" id="hist-kurumi" hidden></div>
+          </li>
+          <li>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="gary" aria-expanded="false" aria-controls="hist-gary">Gary<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">2</span></div>
+            <div class="bar" role="img" aria-label="Gary: 2 take-outs in total"><div class="bar-fill" style="width:3.8%"></div></div>
+            <p class="count-break">Recycling 2 · Food 0 · General 0</p>
+            <div class="history" id="hist-gary" hidden></div>
+          </li>
+        </ul>
+        <div class="baseline">
+          <p style="margin:0"><strong>Chat survey:</strong> 26 Nov 2025 – 28 Nov 2026 · 120 announced records (rec. 37 · food 61 · general 22).</p>
+          <p style="margin:6px 0 0">These are only the chat announcements — not everyone announces every time, so the numbers may fall short of what each person actually did.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD RECORDS -->
+    <section aria-label="Board records">
+      <h2>Board records</h2>
+      <ul class="records">
+        <li>
+          <span class="dot dot-food"></span>
+          <div>
+            <p class="rec-main"><strong>Amie</strong> · Food / organic</p>
+            <p class="rec-meta">28 Nov 2026 · Announced in the group chat</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot dot-food"></span>
+          <div>
+            <p class="rec-main"><strong>Amie</strong> · Food / organic</p>
+            <p class="rec-meta">26 Nov 2026 · Announced in the group chat</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <div class="how">
+      <h2 class="font-display">How to take part</h2>
+      <p>When you take a bin out, <strong>announce it in the “Flat 70 no Ben chat” group</strong> — say which bin it was. That announcement is what keeps this board up to date, so the next person is always clear and the counts stay fair for everyone.</p>
+    </div>
+
+    <p class="foot">Flat 70 · Counts from the group-chat survey, 26 Nov 2025 – 28 Nov 2026.</p>
+  </main>
+</div>
+
+<script>
+  // Verified take-out history: message dates from the group chat, DD/MM/YYYY, oldest first.
+  var HISTORY = {
+    katia: [
+      ["recycling", "Recycling", ["12/12/2025","16/01/2026","01/02/2026","27/02/2026","10/05/2026","04/06/2026","22/07/2026","01/08/2026","24/09/2026","11/11/2026"]],
+      ["food", "Food / organic", ["12/12/2025","30/12/2025","16/01/2026","16/01/2026","21/02/2026","03/03/2026","08/03/2026","10/03/2026","29/04/2026","05/05/2026","10/05/2026","14/05/2026","31/05/2026","01/06/2026","04/06/2026","21/06/2026","26/06/2026","05/07/2026","22/07/2026","26/07/2026","01/08/2026","04/08/2026","19/08/2026","23/08/2026","01/09/2026","24/09/2026","07/10/2026","28/10/2026","03/11/2026","16/11/2026","21/11/2026"]],
+      ["general", "General waste", ["12/12/2025","23/12/2025","16/01/2026","21/02/2026","10/03/2026","16/05/2026","30/05/2026","16/07/2026","04/09/2026","17/09/2026","21/11/2026"]]
+    ],
+    amie: [
+      ["recycling", "Recycling", ["10/12/2025","23/12/2025","16/01/2026","04/04/2026","09/04/2026","01/05/2026","30/05/2026","19/06/2026","17/07/2026","05/08/2026","23/08/2026","07/10/2026","23/11/2026"]],
+      ["food", "Food / organic", ["10/12/2025","07/01/2026","23/01/2026","31/01/2026","08/02/2026","01/03/2026","08/03/2026","14/03/2026","18/03/2026","26/03/2026","05/04/2026","28/04/2026","22/05/2026","28/05/2026","12/07/2026","27/08/2026","13/09/2026","25/10/2026","05/11/2026","09/11/2026","14/11/2026","19/11/2026","26/11/2026","28/11/2026"]],
+      ["general", "General waste", ["31/01/2026","28/04/2026","24/06/2026","05/07/2026","02/08/2026","23/08/2026","02/10/2026","28/10/2026","06/11/2026"]]
+    ],
+    diego: [
+      ["recycling", "Recycling", ["22/04/2026","22/05/2026","09/07/2026","04/09/2026","29/09/2026","19/10/2026","16/11/2026"]],
+      ["food", "Food / organic", ["09/07/2026","04/09/2026","19/10/2026"]],
+      ["general", "General waste", ["24/07/2026"]]
+    ],
+    kurumi: [
+      ["recycling", "Recycling", ["23/01/2026","04/03/2026","16/05/2026","16/09/2026","28/10/2026"]],
+      ["food", "Food / organic", ["16/01/2026","01/02/2026","01/05/2026"]],
+      ["general", "General waste", ["09/04/2026"]]
+    ],
+    gary: [
+      ["recycling", "Recycling", ["23/02/2026","15/03/2026"]],
+      ["food", "Food / organic", []],
+      ["general", "General waste", []]
+    ]
+  };
+
+  function renderHistory(person) {
+    var panel = document.getElementById("hist-" + person);
+    if (!panel || panel.dataset.rendered) return;
+    panel.dataset.rendered = "1";
+    HISTORY[person].forEach(function (group) {
+      var key = group[0], label = group[1], dates = group[2];
+      var wrap = document.createElement("div");
+      wrap.className = "hist-group";
+      var head = document.createElement("div");
+      head.className = "hist-head";
+      var dot = document.createElement("span");
+      dot.className = "dot dot-" + key;
+      var name = document.createElement("span");
+      name.textContent = label;
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = "· " + dates.length;
+      head.appendChild(dot); head.appendChild(name); head.appendChild(n);
+      wrap.appendChild(head);
+      if (dates.length === 0) {
+        var none = document.createElement("p");
+        none.className = "hist-none";
+        none.textContent = "None announced";
+        wrap.appendChild(none);
+      } else {
+        var list = document.createElement("div");
+        list.className = "hist-dates";
+        // Most recent first; collapse same-day repeats into a ×N chip.
+        var reversed = dates.slice().reverse();
+        for (var i = 0; i < reversed.length; i++) {
+          var count = 1;
+          while (i + 1 < reversed.length && reversed[i + 1] === reversed[i]) { count++; i++; }
+          var chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = count > 1 ? reversed[i] + " ×" + count : reversed[i];
+          list.appendChild(chip);
+        }
+        wrap.appendChild(list);
+      }
+      panel.appendChild(wrap);
+    });
+  }
+
+  document.querySelectorAll(".count-name-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var person = btn.getAttribute("data-person");
+      var panel = document.getElementById("hist-" + person);
+      var open = btn.getAttribute("aria-expanded") === "true";
+      // Accordion: close any other open history first.
+      document.querySelectorAll(".count-name-btn").forEach(function (other) {
+        if (other !== btn) {
+          other.setAttribute("aria-expanded", "false");
+          var p = document.getElementById("hist-" + other.getAttribute("data-person"));
+          if (p) p.hidden = true;
+        }
+      });
+      if (open) {
+        btn.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+      } else {
+        renderHistory(person);
+        btn.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
