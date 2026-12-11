@@ -10,7 +10,8 @@
     (() => {
       const params = new URLSearchParams(location.hash.slice(1));
       const root = document.documentElement;
-      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
       const widget = params.get("hatch_view") === "widget";
       root.dataset.hatchView = widget ? "widget" : "app";
       if (widget) {
@@ -152,9 +153,9 @@
 <!-- WIDGET VIEW -->
 <section class="widget-view" aria-label="Bins next up widget">
   <p class="widget-title">Bins — next up</p>
-  <div class="wrow"><span class="wdot dot-recycling"></span><span class="wlabel">Rec.:</span><span class="wname">Gary</span><span class="wlast">(last: Kurumi 28/11)</span></div>
-  <div class="wrow"><span class="wdot dot-food"></span><span class="wlabel">Food:</span><span class="wname">Kurumi</span><span class="wlast">(last: Diego 03/12)</span></div>
-  <div class="wrow"><span class="wdot dot-general"></span><span class="wlabel">General:</span><span class="wname">Kurumi</span><span class="wlast">(last: Kátia 21/11)</span></div>
+  <div class="wrow"><span class="wdot dot-recycling"></span><span class="wlabel">Rec.:</span><span class="wname">Gary</span><span class="wlast">(last: Kátia 07/12)</span></div>
+  <div class="wrow"><span class="wdot dot-food"></span><span class="wlabel">Food:</span><span class="wname">Kurumi</span><span class="wlast">(last: Diego 11/12)</span></div>
+  <div class="wrow"><span class="wdot dot-general"></span><span class="wlabel">General:</span><span class="wname">Kurumi</span><span class="wlast">(last: Amie 05/12)</span></div>
 </section>
 
 <!-- APP / SHARED VIEW -->
@@ -171,41 +172,41 @@
       <article class="card card-recycling">
         <div class="card-head"><span class="dot dot-recycling"></span><h3>Recycling</h3></div>
         <p class="next-name">Gary</p>
-        <p class="then">then: Diego, Kátia</p>
-        <p class="last">Last: <strong>Kurumi</strong> · 28 Nov 2026</p>
-        <p class="seq">Sequence: Kátia 11/11 → Diego 16/11 → Amie 23/11 → Kurumi 28/11</p>
+        <p class="then">then: Diego, Amie</p>
+        <p class="last">Last: <strong>Kátia</strong> · 7 Dec 2026</p>
+        <p class="seq">Sequence: Diego 16/11 → Amie 23/11 → Kurumi 28/11 → Kátia 07/12</p>
       </article>
 
       <article class="card card-food">
         <div class="card-head"><span class="dot dot-food"></span><h3>Food / organic</h3></div>
         <p class="next-name">Kurumi</p>
         <p class="then">then: Gary, Kátia</p>
-        <p class="last">Last: <strong>Diego</strong> · 3 Dec 2026</p>
-        <p class="seq">Sequence: Amie 26/11 → Amie 28/11 → Amie 01/12 → Diego 03/12</p>
+        <p class="last">Last: <strong>Diego</strong> · 11 Dec 2026</p>
+        <p class="seq">Sequence: Amie 01/12 → Diego 03/12 → Amie 09/12 → Diego 11/12</p>
       </article>
 
       <article class="card card-general">
         <div class="card-head"><span class="dot dot-general"></span><h3>General waste</h3></div>
         <p class="next-name">Kurumi</p>
         <p class="then">then: Gary, Diego</p>
-        <p class="last">Last: <strong>Kátia</strong> · 21 Nov 2026</p>
-        <p class="seq">Sequence: Kátia 21/11</p>
+        <p class="last">Last: <strong>Amie</strong> · 5 Dec 2026</p>
+        <p class="seq">Sequence: Kátia 21/11 → Amie 05/12</p>
       </article>
     </div>
 
     <!-- SUGGESTED ORDER -->
     <section aria-label="Suggested order">
       <h2>Suggested order</h2>
-      <p class="section-desc">Kurumi goes first for food and general waste; Gary is next for recycling, since Kurumi took it out on 28 Nov and moves to the back of that queue. When a take-out is logged, that person moves to the back of that queue. Gary is back in the rota for all three types — he uses the bins, so he's part of the rotation.</p>
+      <p class="section-desc">Kurumi goes first for food and general waste; Gary is next for recycling, since Kátia took it out on 7 Dec and moves to the back of that queue. When a take-out is logged, that person moves to the back of that queue. Gary is back in the rota for all three types — he uses the bins, so he's part of the rotation.</p>
       <div class="grid-queue">
         <div class="card">
           <div class="card-head"><span class="dot dot-recycling"></span><h3>Recycling</h3></div>
           <ol class="queue-list">
             <li><span class="qnum">1.</span><span class="qname is-next">Gary</span><span class="next-pill">Next</span></li>
             <li><span class="qnum">2.</span><span class="qname">Diego</span></li>
-            <li><span class="qnum">3.</span><span class="qname">Kátia</span></li>
-            <li><span class="qnum">4.</span><span class="qname">Amie</span></li>
-            <li><span class="qnum">5.</span><span class="qname">Kurumi</span></li>
+            <li><span class="qnum">3.</span><span class="qname">Amie</span></li>
+            <li><span class="qnum">4.</span><span class="qname">Kurumi</span></li>
+            <li><span class="qnum">5.</span><span class="qname">Kátia</span></li>
           </ol>
         </div>
         <div class="card">
@@ -238,38 +239,38 @@
       <div class="card counts-card">
         <ul class="counts-list">
           <li>
-            <div class="count-top"><button type="button" class="count-name-btn" data-person="katia" aria-expanded="false" aria-controls="hist-katia">Kátia<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">52</span></div>
-            <div class="bar" role="img" aria-label="Kátia: 52 take-outs in total"><div class="bar-fill" style="width:100%"></div></div>
-            <p class="count-break">Recycling 10 · Food 31 · General 11</p>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="katia" aria-expanded="false" aria-controls="hist-katia">Kátia<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">53</span></div>
+            <div class="bar" role="img" aria-label="Kátia: 53 take-outs in total"><div class="bar-fill" style="width:100%"></div></div>
+            <p class="count-break">Recycling 11 · Food 31 · General 11</p>
             <div class="history" id="hist-katia" hidden></div>
           </li>
           <li>
-            <div class="count-top"><button type="button" class="count-name-btn" data-person="amie" aria-expanded="false" aria-controls="hist-amie">Amie<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">47</span></div>
-            <div class="bar" role="img" aria-label="Amie: 47 take-outs in total"><div class="bar-fill" style="width:90.4%"></div></div>
-            <p class="count-break">Recycling 13 · Food 25 · General 9</p>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="amie" aria-expanded="false" aria-controls="hist-amie">Amie<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">49</span></div>
+            <div class="bar" role="img" aria-label="Amie: 49 take-outs in total"><div class="bar-fill" style="width:92.5%"></div></div>
+            <p class="count-break">Recycling 13 · Food 26 · General 10</p>
             <div class="history" id="hist-amie" hidden></div>
           </li>
           <li>
-            <div class="count-top"><button type="button" class="count-name-btn" data-person="diego" aria-expanded="false" aria-controls="hist-diego">Diego<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">12</span></div>
-            <div class="bar" role="img" aria-label="Diego: 12 take-outs in total"><div class="bar-fill" style="width:23.1%"></div></div>
-            <p class="count-break">Recycling 7 · Food 4 · General 1</p>
+            <div class="count-top"><button type="button" class="count-name-btn" data-person="diego" aria-expanded="false" aria-controls="hist-diego">Diego<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">13</span></div>
+            <div class="bar" role="img" aria-label="Diego: 13 take-outs in total"><div class="bar-fill" style="width:24.5%"></div></div>
+            <p class="count-break">Recycling 7 · Food 5 · General 1</p>
             <div class="history" id="hist-diego" hidden></div>
           </li>
           <li>
             <div class="count-top"><button type="button" class="count-name-btn" data-person="kurumi" aria-expanded="false" aria-controls="hist-kurumi">Kurumi<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">10</span></div>
-            <div class="bar" role="img" aria-label="Kurumi: 10 take-outs in total"><div class="bar-fill" style="width:19.2%"></div></div>
+            <div class="bar" role="img" aria-label="Kurumi: 10 take-outs in total"><div class="bar-fill" style="width:18.9%"></div></div>
             <p class="count-break">Recycling 6 · Food 3 · General 1</p>
             <div class="history" id="hist-kurumi" hidden></div>
           </li>
           <li>
             <div class="count-top"><button type="button" class="count-name-btn" data-person="gary" aria-expanded="false" aria-controls="hist-gary">Gary<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="count-total">4</span></div>
-            <div class="bar" role="img" aria-label="Gary: 4 take-outs in total"><div class="bar-fill" style="width:7.7%"></div></div>
+            <div class="bar" role="img" aria-label="Gary: 4 take-outs in total"><div class="bar-fill" style="width:7.5%"></div></div>
             <p class="count-break">Recycling 3 · Food 0 · General 1</p>
             <div class="history" id="hist-gary" hidden></div>
           </li>
         </ul>
         <div class="baseline">
-          <p style="margin:0"><strong>Chat survey:</strong> 26 Nov 2025 – 3 Dec 2026 · 125 records (rec. 39 · food 63 · general 23).</p>
+          <p style="margin:0"><strong>Chat survey:</strong> 26 Nov 2025 – 11 Dec 2026 · 129 records (rec. 40 · food 65 · general 24).</p>
           <p style="margin:6px 0 0">These are the chat announcements — not everyone announces every time, so the numbers may fall short of what each person actually did. Gary's two take-outs on 05/11/2026 (recycling and general waste) weren't announced in the chat; they were confirmed by Diego and are included above.</p>
         </div>
       </div>
@@ -279,6 +280,34 @@
     <section aria-label="Board records">
       <h2>Board records</h2>
       <ul class="records">
+        <li>
+          <span class="dot dot-food"></span>
+          <div>
+            <p class="rec-main"><strong>Diego</strong> · Food / organic</p>
+            <p class="rec-meta">11 Dec 2026 · Announced in the group chat</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot dot-food"></span>
+          <div>
+            <p class="rec-main"><strong>Amie</strong> · Food / organic</p>
+            <p class="rec-meta">9 Dec 2026 · Announced in the group chat</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot dot-recycling"></span>
+          <div>
+            <p class="rec-main"><strong>Kátia</strong> · Recycling</p>
+            <p class="rec-meta">7 Dec 2026 · Announced in the group chat</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot dot-general"></span>
+          <div>
+            <p class="rec-main"><strong>Amie</strong> · General waste</p>
+            <p class="rec-meta">5 Dec 2026 · Announced in the group chat</p>
+          </div>
+        </li>
         <li>
           <span class="dot dot-food"></span>
           <div>
@@ -323,7 +352,7 @@
       <p>When you take a bin out, <strong>announce it in the “Flat 70 no Ben chat” group</strong> — say which bin it was. That announcement is what keeps this board up to date, so the next person is always clear and the counts stay fair for everyone.</p>
     </div>
 
-    <p class="foot">Flat 70 · Counts from the group-chat survey, 26 Nov 2025 – 3 Dec 2026.</p>
+    <p class="foot">Flat 70 · Counts from the group-chat survey, 26 Nov 2025 – 11 Dec 2026.</p>
   </main>
 </div>
 
@@ -331,18 +360,18 @@
   // Verified take-out history: message dates from the group chat, DD/MM/YYYY, oldest first.
   var HISTORY = {
     katia: [
-      ["recycling", "Recycling", ["12/12/2025","16/01/2026","01/02/2026","27/02/2026","10/05/2026","04/06/2026","22/07/2026","01/08/2026","24/09/2026","11/11/2026"]],
+      ["recycling", "Recycling", ["12/12/2025","16/01/2026","01/02/2026","27/02/2026","10/05/2026","04/06/2026","22/07/2026","01/08/2026","24/09/2026","11/11/2026","07/12/2026"]],
       ["food", "Food / organic", ["12/12/2025","30/12/2025","16/01/2026","16/01/2026","21/02/2026","03/03/2026","08/03/2026","10/03/2026","29/04/2026","05/05/2026","10/05/2026","14/05/2026","31/05/2026","01/06/2026","04/06/2026","21/06/2026","26/06/2026","05/07/2026","22/07/2026","26/07/2026","01/08/2026","04/08/2026","19/08/2026","23/08/2026","01/09/2026","24/09/2026","07/10/2026","28/10/2026","03/11/2026","16/11/2026","21/11/2026"]],
       ["general", "General waste", ["12/12/2025","23/12/2025","16/01/2026","21/02/2026","10/03/2026","16/05/2026","30/05/2026","16/07/2026","04/09/2026","17/09/2026","21/11/2026"]]
     ],
     amie: [
       ["recycling", "Recycling", ["10/12/2025","23/12/2025","16/01/2026","04/04/2026","09/04/2026","01/05/2026","30/05/2026","19/06/2026","17/07/2026","05/08/2026","23/08/2026","07/10/2026","23/11/2026"]],
-      ["food", "Food / organic", ["10/12/2025","07/01/2026","23/01/2026","31/01/2026","08/02/2026","01/03/2026","08/03/2026","14/03/2026","18/03/2026","26/03/2026","05/04/2026","28/04/2026","22/05/2026","28/05/2026","12/07/2026","27/08/2026","13/09/2026","25/10/2026","05/11/2026","09/11/2026","14/11/2026","19/11/2026","26/11/2026","28/11/2026","01/12/2026"]],
-      ["general", "General waste", ["31/01/2026","28/04/2026","24/06/2026","05/07/2026","02/08/2026","23/08/2026","02/10/2026","28/10/2026","06/11/2026"]]
+      ["food", "Food / organic", ["10/12/2025","07/01/2026","23/01/2026","31/01/2026","08/02/2026","01/03/2026","08/03/2026","14/03/2026","18/03/2026","26/03/2026","05/04/2026","28/04/2026","22/05/2026","28/05/2026","12/07/2026","27/08/2026","13/09/2026","25/10/2026","05/11/2026","09/11/2026","14/11/2026","19/11/2026","26/11/2026","28/11/2026","01/12/2026","09/12/2026"]],
+      ["general", "General waste", ["31/01/2026","28/04/2026","24/06/2026","05/07/2026","02/08/2026","23/08/2026","02/10/2026","28/10/2026","06/11/2026","05/12/2026"]]
     ],
     diego: [
       ["recycling", "Recycling", ["22/04/2026","22/05/2026","09/07/2026","04/09/2026","29/09/2026","19/10/2026","16/11/2026"]],
-      ["food", "Food / organic", ["09/07/2026","04/09/2026","19/10/2026","03/12/2026"]],
+      ["food", "Food / organic", ["09/07/2026","04/09/2026","19/10/2026","03/12/2026","11/12/2026"]],
       ["general", "General waste", ["24/07/2026"]]
     ],
     kurumi: [
